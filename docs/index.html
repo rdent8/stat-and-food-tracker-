@@ -19,15 +19,15 @@
     </header>
 
     <section class="panel stats-panel">
-      <div class="panel-title">PHYSICAL PARAMETERS</div>
+      <div class="panel-title">PHYSICAL &amp; MACRO PARAMETERS</div>
 
       <div class="stat-row">
         <div class="stat-label">
           <span>DAILY FUEL (KCAL)</span>
-          <span id="kcalText">2,150 / 2,500 KCAL</span>
+          <span id="kcalText">0 / 2,500 KCAL</span>
         </div>
         <div class="bar-track">
-          <div id="kcalBar" class="bar-fill cyan" style="width: 86%"></div>
+          <div id="kcalBar" class="bar-fill cyan" style="width: 0%"></div>
         </div>
       </div>
 
@@ -51,6 +51,23 @@
         </div>
       </div>
 
+      <!-- Daily Macro Totals -->
+      <div class="quick-metrics" style="margin-bottom: 10px;">
+        <div class="metric-box">
+          <span class="metric-title">PROTEIN</span>
+          <span id="proteinVal" class="metric-num">0g</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-title">CARBS</span>
+          <span id="carbsVal" class="metric-num">0g</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-title">FAT</span>
+          <span id="fatMacroVal" class="metric-num">0g</span>
+        </div>
+      </div>
+
+      <!-- Body Vitals -->
       <div class="quick-metrics">
         <div class="metric-box">
           <span class="metric-title">WEIGHT</span>
@@ -69,14 +86,23 @@
 
     <section class="grid-two">
       <form id="foodForm" class="panel">
-        <div class="panel-title">+ EQUIP ITEM (LOG FOOD)</div>
-        <input type="text" id="foodName" placeholder="Item (e.g., Chicken & Rice)" required />
-        <input type="number" id="foodKcal" placeholder="Calories (kcal)" required />
-        <button type="submit" class="ps-btn">SAVE TO MEMORY</button>
+        <div class="panel-title">+ DISCOVER &amp; LOG FOOD</div>
+        <input type="text" id="foodName" placeholder="Food Name (e.g., Pulled Chicken)" required />
+        <div class="input-pair">
+          <input type="number" id="foodKcal" placeholder="Calories / Serving" required />
+          <input type="number" step="0.1" id="foodServings" placeholder="Servings (e.g., 1.0)" value="1" required />
+        </div>
+        <div class="input-pair" style="grid-template-columns: repeat(3, 1fr);">
+          <input type="number" step="0.1" id="foodProtein" placeholder="Protein (g)" />
+          <input type="number" step="0.1" id="foodCarbs" placeholder="Carbs (g)" />
+          <input type="number" step="0.1" id="foodFat" placeholder="Fat (g)" />
+        </div>
+        <input type="text" id="foodDesc" placeholder="Item Description / Notes (Optional)" />
+        <button type="submit" class="ps-btn">CONSUME &amp; SAVE TO ARCHIVE</button>
       </form>
 
       <form id="statForm" class="panel">
-        <div class="panel-title">+ UPDATE VITALS</div>
+        <div class="panel-title">+ UPDATE SMART SCALE VITALS</div>
         <div class="input-pair">
           <input type="number" step="0.1" id="inputWeight" placeholder="Weight (lbs)" required />
           <input type="number" step="0.1" id="inputMuscle" placeholder="Muscle (lbs)" required />
@@ -85,14 +111,21 @@
           <input type="number" step="0.1" id="inputFat" placeholder="Body Fat %" required />
           <input type="number" step="0.1" id="inputWater" placeholder="Water %" required />
         </div>
-        <button type="submit" class="ps-btn">OVERWRITE SLOT</button>
+        <button type="submit" class="ps-btn">OVERWRITE VITALS</button>
       </form>
     </section>
 
+    <!-- Permanent Discovered Food Encyclopedia -->
+    <section class="panel">
+      <div class="panel-title">DISCOVERED FOOD ENCYCLOPEDIA (PERMANENT ARCHIVE)</div>
+      <ul id="archiveList" class="inventory-list"></ul>
+    </section>
+
+    <!-- Today's Consumed Log -->
     <section class="panel">
       <div class="panel-header-row">
-        <div class="panel-title">EQUIPPED FOOD INVENTORY</div>
-        <button id="clearBtn" class="ps-btn danger-btn">FORMAT SLOT</button>
+        <div class="panel-title">TODAY'S CONSUMED LOG</div>
+        <button id="clearBtn" class="ps-btn danger-btn">RESET DAY</button>
       </div>
       <ul id="foodList" class="inventory-list"></ul>
     </section>
@@ -101,3 +134,4 @@
   <script src="app.js"></script>
 </body>
 </html>
+
