@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STAT & FOOD HUD // MEMORY CARD SLOT 1</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scanlines"></div>
+
+  <main class="hud-container">
+    <header class="hud-header">
+      <div class="slot-badge">MEMORY CARD // SLOT 01</div>
+      <h1>BODY &amp; FUEL STATUS</h1>
+      <button id="demoToggle" class="ps-btn small-btn" title="Switch between sample stats and your own">
+        DEMO MODE: ON
+      </button>
+    </header>
+
+    <section class="panel stats-panel">
+      <div class="panel-title">PHYSICAL PARAMETERS</div>
+
+      <div class="stat-row">
+        <div class="stat-label">
+          <span>DAILY FUEL (KCAL)</span>
+          <span id="kcalText">2,150 / 2,500 KCAL</span>
+        </div>
+        <div class="bar-track">
+          <div id="kcalBar" class="bar-fill cyan" style="width: 86%"></div>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-label">
+          <span>MUSCLE MASS</span>
+          <span id="muscleText">148.5 LBS</span>
+        </div>
+        <div class="bar-track">
+          <div id="muscleBar" class="bar-fill green" style="width: 78%"></div>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-label">
+          <span>BODY FAT %</span>
+          <span id="fatText">16.4%</span>
+        </div>
+        <div class="bar-track">
+          <div id="fatBar" class="bar-fill amber" style="width: 32%"></div>
+        </div>
+      </div>
+
+      <div class="quick-metrics">
+        <div class="metric-box">
+          <span class="metric-title">WEIGHT</span>
+          <span id="weightVal" class="metric-num">182.0 LBS</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-title">BMI</span>
+          <span id="bmiVal" class="metric-num">24.7</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-title">HYDRATION</span>
+          <span id="waterVal" class="metric-num">58.2%</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-two">
+      <form id="foodForm" class="panel">
+        <div class="panel-title">+ EQUIP ITEM (LOG FOOD)</div>
+        <input type="text" id="foodName" placeholder="Item (e.g., Chicken & Rice)" required />
+        <input type="number" id="foodKcal" placeholder="Calories (kcal)" required />
+        <button type="submit" class="ps-btn">SAVE TO MEMORY</button>
+      </form>
+
+      <form id="statForm" class="panel">
+        <div class="panel-title">+ UPDATE VITALS</div>
+        <div class="input-pair">
+          <input type="number" step="0.1" id="inputWeight" placeholder="Weight (lbs)" required />
+          <input type="number" step="0.1" id="inputMuscle" placeholder="Muscle (lbs)" required />
+        </div>
+        <div class="input-pair">
+          <input type="number" step="0.1" id="inputFat" placeholder="Body Fat %" required />
+          <input type="number" step="0.1" id="inputWater" placeholder="Water %" required />
+        </div>
+        <button type="submit" class="ps-btn">OVERWRITE SLOT</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header-row">
+        <div class="panel-title">EQUIPPED FOOD INVENTORY</div>
+        <button id="clearBtn" class="ps-btn danger-btn">FORMAT SLOT</button>
+      </div>
+      <ul id="foodList" class="inventory-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
